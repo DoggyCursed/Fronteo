@@ -1,0 +1,65 @@
+<!-- Contenedor Principal -->
+<div class="flex justify-center items-center h-screen relative">
+  <!-- Izquierda: Imagen -->
+  <div class="w-1/2 h-screen hidden lg:block relative">
+    <img src="https://i.postimg.cc/4NDHNNMD/background1.png" alt="Background Image" class="absolute inset-0 w-full h-full object-cover">
+  </div>
+
+  <!-- Botón de modo oscuro -->
+  <div class="absolute top-4 right-4 z-50 hover:animate-pulse">
+    <button 
+      (click)="toggleDarkMode()" 
+      class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition cursor-pointer">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path [ngClass]="{ 'hidden': isDarkMode }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        <path [ngClass]="{ 'hidden': !isDarkMode }" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 1.536l-.103.139a1 1 0 01-.832.965zm-6.923.759l-.759.759a1 1 0 01-1.079-.295l-.759-.759a1 1 0 01.296-1.079zm1.456 0a1 1 0 01.296 1.079l.759.759a1 1 0 01-.832.965zm-3.274 1a1 1 0 01-.296-1.079l-.759-.759a1 1 0 01.832-.965l.759.759a1 1 0 01-1.079.295zM9 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Derecha: Formulario de Login -->
+  <div class="lg:p-36 md:p-52 sm:p-20 p-8 w-full lg:w-1/2">
+    <h1 class="text-2xl font-semibold mb-4 text-gray-800">Login</h1>
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+      <!-- Username Input -->
+      <div class="mb-4">
+        <label for="username" class="block text-gray-600 font-medium">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="user"
+          required
+          class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
+          autocomplete="off">
+      </div>
+      <!-- Password Input -->
+      <div class="mb-4">
+        <label for="password" class="block text-gray-600 font-medium">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
+          autocomplete="off">
+      </div>
+      <!-- Remember Me Checkbox -->
+      <div class="mb-4 flex items-center">
+        <input type="checkbox" id="remember" name="remember" [(ngModel)]="rememberMe" class="text-blue-500">
+        <label for="remember" class="text-gray-600 ml-2 dark:text-gray-600 ">Remember Me</label>
+      </div>
+      <!-- Forgot Password Link -->
+      <div class="mb-6">
+        <a href="#" class="text-blue-500 hover:underline">Forgot Password?</a>
+      </div>
+      <!-- Login Button -->
+      <button type="submit" class="w-full btn-primary py-3 px-4 rounded-md transition duration-300 hover:scale-105 cursor-pointer">Registrar</button>
+    </form>
+    <!-- Sign up Link -->
+    <div class="mt-6 text-center">
+      <a routerLink="/register" class="text-blue-500 hover:underline">Sign up Here</a>
+    </div>
+  </div>
+</div>

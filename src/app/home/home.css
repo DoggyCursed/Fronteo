@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+.btn-home {
+    @apply px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition cursor-pointer bg-indigo-600 text-white;
+}
+
+.btn-home:hover {
+  transform: scale(1.05);
+}
+
